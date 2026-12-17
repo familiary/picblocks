@@ -72,4 +72,4 @@ select = ["E", "F", "W", "I", "UP"]
 ignore = ["E501"]
 
 [tool.ty.rules]
-unresolved-import = "ignore"
+import-not-found = "ignore"

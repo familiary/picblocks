@@ -136,6 +136,7 @@ def test_aarch64_picblockhashes_use_arch_escaper_not_intel():
     from mcrit.client.McritClient import McritClient
 
     stored_functions = McritClient(mcrit_server=MCRIT_URL).getFunctionsBySampleId(sample.sample_id)
+    assert stored_functions is not None
     by_offset = {function.offset: function for function in stored_functions}
     arch_matches = 0
     intel_divergences = 0
@@ -173,6 +174,7 @@ def test_worker_indexes_bashlite_binary_and_stores_blockhashes():
         sample = client.getSampleBySha256(digest)
     assert sample is not None
     functions = client.getFunctionsBySampleId(sample.sample_id)
+    assert functions is not None
     hashed = [function for function in functions if function.picblockhashes]
     assert hashed
     first_hash = hashed[0].picblockhashes[0]["hash"]
